@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="text-scale" content="scale" />
+		<link rel="icon" href="../icon.svg" type="image/svg+xml" />
+		<link rel="manifest" href="../manifest.webmanifest" />
+		<link rel="apple-touch-icon" href="../icon-192.png" />
+		<!-- Before the first paint: the street's sky for this hour (site/sky.ts, which
+		     sky.test.ts holds this copy to), and whether today's sway has played. -->
+		<script>
+			(() => {
+				const d = new Date();
+				const doy = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000);
+				const swing = 1.25 * Math.cos((2 * Math.PI * (doy - 172)) / 365);
+				const set = 17.75 + swing;
+				const rise = 5.6 - swing;
+				const h = d.getHours() + d.getMinutes() / 60;
+				document.documentElement.dataset.sky =
+					h >= rise - 0.75 && h < rise + 0.75
+						? 'dawn'
+						: h >= rise + 0.75 && h < set - 1.25
+							? 'day'
+							: h >= set - 1.25 && h < set
+								? 'golden'
+								: h >= set && h < set + 1
+									? 'dusk'
+									: 'night';
+				try {
+					const day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+					if (localStorage.getItem('street.swayed') === day)
+						document.documentElement.dataset.swayed = '';
+				} catch {}
+			})();
+		</script>
+		<link href="../_app/immutable/assets/dela-gothic-one-latin-400.AgyGD05y.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
+		<link href="../_app/immutable/assets/zen-kaku-gothic-new-latin-400.BEdayliK.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
+		<link href="../_app/immutable/assets/zen-kaku-gothic-new-latin-500.Dfjj7AIU.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
+		<link href="../_app/immutable/entry/start.CrYN3QXB.js" rel="modulepreload">
+		<link href="../_app/immutable/entry/payload.DSmR2FwN.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/BaNbYf_w.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/CZC-qGCl.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/tlIQtvqi.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/CuhGolet.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/Cyg_bADb.js" rel="modulepreload">
+		<link href="../_app/immutable/entry/app.DrjLBmVb.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/0.CC73qmvV.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/DK3Fl9T5.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/8.BY9rA0dV.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/DR5xojpT.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/FzJvVn1p.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/C4oSCA_J.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/DifQKuRe.js" rel="modulepreload">
+		<!--1tqushu--><meta name="description" content="Nine logic puzzle apps by Kai Kunze, from Kakuro to Shoji. Each names its techniques, teaches them on real boards, and never asks for a guess. No ads."/> <link rel="canonical" href="https://justpuzzles.app/apps/"/> <meta name="theme-color" content="#e8e7e1" media="(prefers-color-scheme: light)"/> <meta name="theme-color" content="#1b1c1d" media="(prefers-color-scheme: dark)"/> <!--[-1--><!--]--> <!--[-1--><!--]--> <meta property="og:site_name" content="Just Puzzles"/> <meta property="og:locale" content="en"/> <meta property="og:type" content="website"/> <meta property="og:title" content="The Just Puzzles apps for iPhone, iPad and Mac"/> <meta property="og:description" content="Nine logic puzzle apps by Kai Kunze, from Kakuro to Shoji. Each names its techniques, teaches them on real boards, and never asks for a guess. No ads."/> <meta property="og:url" content="https://justpuzzles.app/apps/"/> <meta property="og:image" content="https://justpuzzles.app/og/home.png"/> <meta property="og:image:width" content="1200"/> <meta property="og:image:height" content="630"/> <meta property="og:image:alt" content="Just Puzzles: seven curtains on a street, one for each puzzle."/> <meta name="twitter:card" content="summary_large_image"/> <!----><script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"Just Kakuro","url":"https://justpuzzles.app/kakuro/app/"},{"@type":"ListItem","position":2,"name":"Just Hashi","url":"https://justpuzzles.app/hashi/app/"},{"@type":"ListItem","position":3,"name":"Just Shikaku","url":"https://justpuzzles.app/shikaku/app/"},{"@type":"ListItem","position":4,"name":"Numeriqo","url":"https://justpuzzles.app/numeriqo/app/"},{"@type":"ListItem","position":5,"name":"Just Nurikabe","url":"https://justpuzzles.app/nurikabe/app/"},{"@type":"ListItem","position":6,"name":"Just Takegaki","url":"https://justpuzzles.app/takegaki/app/"},{"@type":"ListItem","position":7,"name":"Just Masyu","url":"https://justpuzzles.app/masyu/app/"},{"@type":"ListItem","position":8,"name":"Just Ginga","url":"https://justpuzzles.app/ginga/"},{"@type":"ListItem","position":9,"name":"Just Shoji","url":"https://justpuzzles.app/shoji/"}]}</script><!----><!----><title>The Just Puzzles apps for iPhone, iPad and Mac</title>
+		<link href="../_app/immutable/assets/0.DgqSSTP6.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/Page.BjYy1L4c.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/AppList.DqotkhG7.css" rel="stylesheet">
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents"><!--[--><!--[--><!--[0--><!--[--><!--[--><!--[-1--><!--[--><!----> <div class="valance svelte-vvk3wm" aria-hidden="true"><!--[--><span style="--cloth: #f2f3ee; --ink: #2b3240" lang="ja" class="svelte-vvk3wm">加</span><span style="--cloth: #1b426d; --ink: #f4f7f8" lang="ja" class="svelte-vvk3wm">橋</span><span style="--cloth: #3e5540; --ink: #f2eada" lang="ja" class="svelte-vvk3wm">四</span><span style="--cloth: #26262b; --ink: #f7f6f4" lang="ja" class="svelte-vvk3wm">計</span><span style="--cloth: #c98a1b; --ink: #1b2c49" lang="ja" class="svelte-vvk3wm">ぬ</span><span style="--cloth: #b9d3b4; --ink: #1c2620" lang="ja" class="svelte-vvk3wm">竹</span><span style="--cloth: #e3bb72; --ink: #15120f" lang="ja" class="svelte-vvk3wm">ま</span><!--]--></div> <main class="svelte-vvk3wm"><a class="back svelte-vvk3wm" href="../">Just Puzzles</a> <h1 class="svelte-vvk3wm">The apps</h1> <p>Each app teaches one puzzle. The techniques have names and lessons, the hints give their
+		reasons, and no board needs a guess. All are free to start, with no ads and no subscription.</p> <ul class="svelte-1l8kssn"><!--[--><li class="svelte-1l8kssn"><img src="/apps/kakuro/icon.webp" alt="" width="72" height="72" loading="lazy" class="svelte-1l8kssn"/> <div><h2 class="svelte-1l8kssn"><a href="../kakuro/app/" class="svelte-1l8kssn">Just Kakuro</a></h2> <!--[0--><p>Learn the crossword of sums</p> <p class="where svelte-1l8kssn">iPhone, iPad, Mac, Apple TV and Apple Vision Pro</p><!--]--> <p class="ways svelte-1l8kssn"><!--[-1--><!--[0--><a href="https://apps.apple.com/app/id6796701026" rel="external" class="svelte-1l8kssn"><span class="sr-only">Just Kakuro on the</span>App Store</a><!--]--> <!--[0--><a href="../kakuro/" class="svelte-1l8kssn">Play Kakuro here</a><!--]--><!--]--></p></div></li><li class="svelte-1l8kssn"><img src="/apps/hashi/icon.webp" alt="" width="72" height="72" loading="lazy" class="svelte-1l8kssn"/> <div><h2 class="svelte-1l8kssn"><a href="../hashi/app/" class="svelte-1l8kssn">Just Hashi</a></h2> <!--[0--><p>Learn to build the bridges</p> <p class="where svelte-1l8kssn">iPhone, iPad, Mac, Apple TV and Apple Vision Pro</p><!--]--> <p class="ways svelte-1l8kssn"><!--[-1--><!--[0--><a href="https://apps.apple.com/app/id6799235188" rel="external" class="svelte-1l8kssn"><span class="sr-only">Just Hashi on the</span>App Store</a><!--]--> <!--[0--><a href="../hashi/" class="svelte-1l8kssn">Play Hashi here</a><!--]--><!--]--></p></div></li><li class="svelte-1l8kssn"><img src="/apps/shikaku/icon.webp" alt="" width="72" height="72" loading="lazy" class="svelte-1l8kssn"/> <div><h2 class="svelte-1l8kssn"><a href="../shikaku/app/" class="svelte-1l8kssn">Just Shikaku</a></h2> <!--[0--><p>Divide the room into rectangles</p> <p class="where svelte-1l8kssn">iPhone, iPad, Mac, Apple TV and Apple Vision Pro</p><!--]--> <p class="ways svelte-1l8kssn"><!--[-1--><!--[0--><a href="https://apps.apple.com/app/id6801529551" rel="external" class="svelte-1l8kssn"><span class="sr-only">Just Shikaku on the</span>App Store</a><!--]--> <!--[0--><a href="../shikaku/" class="svelte-1l8kssn">Play Shikaku here</a><!--]--><!--]--></p></div></li><li class="svelte-1l8kssn"><img src="/apps/numeriqo/icon.webp" alt="" width="72" height="72" loading="lazy" class="svelte-1l8kssn"/> <div><h2 class="svelte-1l8kssn"><a href="../numeriqo/app/" class="svelte-1l8kssn">Numeriqo</a></h2> <!--[0--><p>Cages, sums and a Latin square</p> <p class="where svelte-1l8kssn">iPhone, iPad, Mac, Apple TV and Apple Vision Pro</p><!--]--> <p class="ways svelte-1l8kssn"><!--[-1--><!--[0--><a href="https://apps.apple.com/app/numeriqo/id6749287069" rel="external" class="svelte-1l8kssn"><span class="sr-only">Numeriqo on the</span>App Store</a><!--]--> <!--[0--><a href="../numeriqo/" class="svelte-1l8kssn">Play Keisan here</a><!--]--><!--]--></p></div></li><li class="svelte-1l8kssn"><img src="/apps/nurikabe/icon.webp" alt="" width="72" height="72" loading="lazy" class="svelte-1l8kssn"/> <div><h2 class="svelte-1l8kssn"><a href="../nurikabe/app/" class="svelte-1l8kssn">Just Nurikabe</a></h2> <!--[0--><p>Paint the sea, find islands</p> <p class="where svelte-1l8kssn">iPhone, iPad, Mac, Apple TV and Apple Vision Pro</p><!--]--> <p class="ways svelte-1l8kssn"><!--[-1--><!--[0--><a href="https://apps.apple.com/app/just-nurikabe/id6816718565" rel="external" class="svelte-1l8kssn"><span class="sr-only">Just Nurikabe on the</span>App Store</a><!--]--> <!--[0--><a href="../nurikabe/" class="svelte-1l8kssn">Play Nurikabe here</a><!--]--><!--]--></p></div></li><li class="svelte-1l8kssn"><img src="/apps/takegaki/icon.webp" alt="" width="72" height="72" loading="lazy" class="svelte-1l8kssn"/> <div><h2 class="svelte-1l8kssn"><a href="../takegaki/app/" class="svelte-1l8kssn">Just Takegaki</a></h2> <!--[0--><p>Draw one loop, count the sides</p> <p class="where svelte-1l8kssn">iPhone and iPad, on its way to the App Store</p><!--]--> <p class="ways svelte-1l8kssn"><!--[-1--><!--[-1--><!--]--> <!--[0--><a href="../takegaki/" class="svelte-1l8kssn">Play Takegaki here</a><!--]--><!--]--></p></div></li><li class="svelte-1l8kssn"><img src="/apps/masyu/icon.webp" alt="" width="72" height="72" loading="lazy" class="svelte-1l8kssn"/> <div><h2 class="svelte-1l8kssn"><a href="../masyu/app/" class="svelte-1l8kssn">Just Masyu</a></h2> <!--[0--><p>One loop through every pearl</p> <p class="where svelte-1l8kssn">iPhone and iPad, on its way to the App Store</p><!--]--> <p class="ways svelte-1l8kssn"><!--[-1--><!--[-1--><!--]--> <!--[0--><a href="../masyu/" class="svelte-1l8kssn">Play Masyu here</a><!--]--><!--]--></p></div></li><li class="svelte-1l8kssn"><img src="/apps/ginga/icon.webp" alt="" width="72" height="72" loading="lazy" class="svelte-1l8kssn"/> <div><h2 class="svelte-1l8kssn"><a href="../ginga/" class="svelte-1l8kssn">Just Ginga</a></h2> <!--[0--><p>Galaxy charts, and a sky of your own</p> <p class="where svelte-1l8kssn">iPhone and iPad, on its way to the App Store</p><!--]--> <p class="ways svelte-1l8kssn"><!--[-1--><!--[-1--><!--]--> <!--[-1--><!--]--><!--]--></p></div></li><li class="svelte-1l8kssn"><img src="/apps/shoji/icon.webp" alt="" width="72" height="72" loading="lazy" class="svelte-1l8kssn"/> <div><h2 class="svelte-1l8kssn"><a href="../shoji/" class="svelte-1l8kssn">Just Shoji</a></h2> <!--[0--><p>Shade panes, let the light through</p> <p class="where svelte-1l8kssn">iPhone and iPad, on its way to the App Store</p><!--]--> <p class="ways svelte-1l8kssn"><!--[-1--><!--[-1--><!--]--> <!--[-1--><!--]--><!--]--></p></div></li><!--]--></ul><!----> <p>Something wrong with one of them? See <a href="../support/">support</a>.</p><!----></main><!----><!--]--><!--]--><!--]--><!----><!--]--><!--]--><!--]--><!----> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_1p8a8ba = {
+						base: new URL("..", location).pathname.slice(0, -1),
+						version: "1798108876958"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					import("../_app/immutable/entry/start.CrYN3QXB.js").then(async (kit) => {
+						kit.init(__sveltekit_1p8a8ba);
+						const app = await import("../_app/immutable/entry/app.DrjLBmVb.js");
+						kit.start(app, element, {
+							node_ids: [0, 8],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+
+					if ('serviceWorker' in navigator) {
+						const script_url = '../service-worker.js';
+						const policy = globalThis?.window?.trustedTypes?.createPolicy(
+							'sveltekit-trusted-url',
+							{ createScriptURL(url) { return url; } }
+						);
+						const sanitised = policy?.createScriptURL(script_url) ?? script_url;
+						addEventListener('load', function () {
+							navigator.serviceWorker.register(sanitised, { type: 'module' });
+						});
+					}
+				}
+			</script>
+		</div>
+	</body>
+</html>

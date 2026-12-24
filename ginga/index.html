@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="text-scale" content="scale" />
+		<link rel="icon" href="../icon.svg" type="image/svg+xml" />
+		<link rel="manifest" href="../manifest.webmanifest" />
+		<link rel="apple-touch-icon" href="../icon-192.png" />
+		<!-- Before the first paint: the street's sky for this hour (site/sky.ts, which
+		     sky.test.ts holds this copy to), and whether today's sway has played. -->
+		<script>
+			(() => {
+				const d = new Date();
+				const doy = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000);
+				const swing = 1.25 * Math.cos((2 * Math.PI * (doy - 172)) / 365);
+				const set = 17.75 + swing;
+				const rise = 5.6 - swing;
+				const h = d.getHours() + d.getMinutes() / 60;
+				document.documentElement.dataset.sky =
+					h >= rise - 0.75 && h < rise + 0.75
+						? 'dawn'
+						: h >= rise + 0.75 && h < set - 1.25
+							? 'day'
+							: h >= set - 1.25 && h < set
+								? 'golden'
+								: h >= set && h < set + 1
+									? 'dusk'
+									: 'night';
+				try {
+					const day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+					if (localStorage.getItem('street.swayed') === day)
+						document.documentElement.dataset.swayed = '';
+				} catch {}
+			})();
+		</script>
+		<link href="../_app/immutable/assets/dela-gothic-one-latin-400.AgyGD05y.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
+		<link href="../_app/immutable/assets/zen-kaku-gothic-new-latin-400.BEdayliK.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
+		<link href="../_app/immutable/assets/zen-kaku-gothic-new-latin-500.Dfjj7AIU.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
+		<link href="../_app/immutable/entry/start.CrYN3QXB.js" rel="modulepreload">
+		<link href="../_app/immutable/entry/payload.DSmR2FwN.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/BaNbYf_w.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/CZC-qGCl.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/tlIQtvqi.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/CuhGolet.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/Cyg_bADb.js" rel="modulepreload">
+		<link href="../_app/immutable/entry/app.DrjLBmVb.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/0.CC73qmvV.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/DK3Fl9T5.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/3.BcDjdCxN.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/DR5xojpT.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/C4oSCA_J.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/CtDcahz7.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/BvsTIeOq.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/AJV_MdGd.js" rel="modulepreload">
+		<!--1tqushu--><meta name="description" content="A calm galaxies puzzle for iPhone and iPad. Divide the chart into galaxies, find thirty-six constellations, and fill a sky of your own. Coming soon."/> <link rel="canonical" href="https://justpuzzles.app/ginga/"/> <meta name="theme-color" content="#0f1630" media="(prefers-color-scheme: light)"/> <meta name="theme-color" content="#0f1630" media="(prefers-color-scheme: dark)"/> <!--[-1--><!--]--> <!--[-1--><!--]--> <meta property="og:site_name" content="Just Puzzles"/> <meta property="og:locale" content="en"/> <meta property="og:type" content="website"/> <meta property="og:title" content="Just Ginga, galaxy charts and a sky of your own"/> <meta property="og:description" content="A calm galaxies puzzle for iPhone and iPad. Divide the chart into galaxies, find thirty-six constellations, and fill a sky of your own. Coming soon."/> <meta property="og:url" content="https://justpuzzles.app/ginga/"/> <meta property="og:image" content="https://justpuzzles.app/og/ginga.png"/> <meta property="og:image:width" content="1200"/> <meta property="og:image:height" content="630"/> <meta property="og:image:alt" content="Just Ginga. Galaxy charts, and a sky of your own"/> <meta name="twitter:card" content="summary_large_image"/> <!----><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["MobileApplication","VideoGame"],"name":"Just Ginga","url":"https://justpuzzles.app/ginga/","description":"A calm galaxies puzzle for iPhone and iPad. Divide the chart into galaxies, find thirty-six constellations, and fill a sky of your own. Coming soon.","image":"https://justpuzzles.app/apps/ginga/icon.webp","applicationCategory":"GameApplication","genre":"Puzzle","operatingSystem":"iOS 18","inLanguage":"en","author":{"@type":"Person","name":"Kai Kunze"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Just Puzzles","item":"https://justpuzzles.app/"},{"@type":"ListItem","position":2,"name":"The apps","item":"https://justpuzzles.app/apps/"},{"@type":"ListItem","position":3,"name":"Just Ginga","item":"https://justpuzzles.app/ginga/"}]}]}</script><!----><!----><title>Just Ginga, galaxy charts and a sky of your own</title>
+		<link href="../_app/immutable/assets/0.DgqSSTP6.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/AppPage.CdtGqG-r.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/stamps.BW8yk3G4.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/cloth.jYgTkmni.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/GameHome.CAJqA9uK.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/ShikakuHome.DVBDKWvp.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/HashiHome.D4l6IQzg.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/game.nre5vVPA.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/game.sb9AmuFc.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/technique.B8d3YWlW.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/game.BhisdPYr.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/daily.9hKLhRMS.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/MasyuHome.C8nw1CyT.css" rel="stylesheet">
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents"><!--[--><!--[--><!--[0--><!--[--><!--[--><!--[-1--><!--[--><!--[-1--><!----> <div class="night-sky svelte-irmpvs"><div class="cloth-backdrop svelte-irmpvs" style="view-transition-name: cloth-ginga" aria-hidden="true"></div> <main class="game-home app-page"><a class="back" href="../apps/">The apps</a> <header class="hero"><span class="lettering vertical" lang="ja" aria-hidden="true" style="view-transition-name: letter-ginga">銀河</span> <div class="sign"><h1>Just Ginga</h1> <p class="rule svelte-irmpvs">Draw walls on a dark chart until it divides into galaxies, one star in each, every galaxy the same when you turn it half way round. Each chart you solve leaves a star in your sky.</p></div> <figure class="example svelte-irmpvs"><img src="/apps/ginga/icon.webp" alt="" width="256" height="256" class="svelte-irmpvs"/></figure></header> <div class="ways svelte-irmpvs"><!--[-1--><p class="soon svelte-irmpvs">On its way to the App Store.</p><!--]--> <!--[-1--><!--]--> <p class="devices svelte-irmpvs">For iPhone and iPad.</p></div> <section aria-labelledby="screens"><h2 id="screens" class="sr-only">Screens</h2> <ul style="--count: 4" class="svelte-zaf0y2"><!--[--><li><figure class="svelte-zaf0y2"><div class="scroll svelte-zaf0y2"><img src="/apps/ginga/sky.webp" alt="A map of the sky with fifteen constellations found, and tonight’s chart under a new moon." width="600" height="1299" loading="eager" decoding="async" class="svelte-zaf0y2"/></div> <figcaption class="svelte-zaf0y2">Your sky</figcaption></figure></li><li><figure class="svelte-zaf0y2"><div class="scroll svelte-zaf0y2"><img src="/apps/ginga/found.webp" alt="A finished chart divided into colored galaxies, with the figure of Cassiopeia drawn between its stars." width="600" height="1299" loading="eager" decoding="async" class="svelte-zaf0y2"/></div> <figcaption class="svelte-zaf0y2">Cassiopeia, found</figcaption></figure></li><li><figure class="svelte-zaf0y2"><div class="scroll svelte-zaf0y2"><img src="/apps/ginga/moon.webp" alt="Tonight’s chart, a few galaxies walled in and many stars still open." width="600" height="1299" loading="eager" decoding="async" class="svelte-zaf0y2"/></div> <figcaption class="svelte-zaf0y2">A large chart for a dark night</figcaption></figure></li><li><figure class="svelte-zaf0y2"><div class="scroll svelte-zaf0y2"><img src="/apps/ginga/night.webp" alt="The same sky drawn in deep red on black, for a dark room." width="600" height="1299" loading="eager" decoding="async" class="svelte-zaf0y2"/></div> <figcaption class="svelte-zaf0y2">The red night light</figcaption></figure></li><!--]--></ul><!----></section> <section aria-labelledby="about"><h2 id="about">What it does</h2> <div class="passages svelte-irmpvs"><!--[--><div><h3 class="svelte-irmpvs">Thirty-six constellations</h3> <p class="svelte-irmpvs">Their stars stand on the chart where Orion’s, Cassiopeia’s or the Swan’s really are. Finish it, and the figure is drawn between them and appears on your sky map.</p></div><div><h3 class="svelte-irmpvs">Tonight’s chart follows the moon</h3> <p class="svelte-irmpvs">Under a full moon the faint stars wash out and the chart is small. On a moonless night it is large and asks for everything you know. Everyone gets the same chart.</p></div><div><h3 class="svelte-irmpvs">Nothing hurries you</h3> <p class="svelte-irmpvs">The clock is off unless you turn it on. A red night light colors the whole app for a dark room, as observers light their charts.</p></div><div><h3 class="svelte-irmpvs">Learn it here</h3> <p class="svelte-irmpvs">A primer teaches the rules and seven ideas. Hints point out the next step and explain it.</p></div><!--]--></div></section> <section aria-labelledby="price"><h2 id="price">What is free, and what is sold</h2> <div class="price svelte-irmpvs"><div class="svelte-irmpvs"><h3 class="svelte-irmpvs">Free</h3> <ul class="svelte-irmpvs"><!--[--><li class="svelte-irmpvs">The first twelve constellations</li><li class="svelte-irmpvs">Tonight’s chart</li><li class="svelte-irmpvs">The open sky: charts at any size and darkness</li><li class="svelte-irmpvs">The primer and the hints</li><!--]--></ul></div> <div class="svelte-irmpvs"><h3 class="svelte-irmpvs">One purchase, The Observatory</h3> <ul class="svelte-irmpvs"><!--[--><li class="svelte-irmpvs">The other twenty-four constellations</li><!--]--></ul></div></div> <p class="svelte-irmpvs">No ads, no subscription and no account.</p> <!--[-1--><!--]--></section> <section class="more" aria-labelledby="more"><h2 id="more">Help and privacy</h2> <p class="svelte-irmpvs">A purchase that went missing, a board that looks wrong, or anything else: <a href="../ginga/support/">Just Ginga support</a>. The app collects
+				nothing about you, and <a href="../ginga/privacy/">its privacy policy</a> says what it keeps
+				on your device.</p></section></main></div><!--]--><!--]--><!--]--><!--]--><!----><!--]--><!--]--><!--]--><!----> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_1p8a8ba = {
+						base: new URL("..", location).pathname.slice(0, -1),
+						version: "1798108876958"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					import("../_app/immutable/entry/start.CrYN3QXB.js").then(async (kit) => {
+						kit.init(__sveltekit_1p8a8ba);
+						const app = await import("../_app/immutable/entry/app.DrjLBmVb.js");
+						kit.start(app, element, {
+							node_ids: [0, 3],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+
+					if ('serviceWorker' in navigator) {
+						const script_url = '../service-worker.js';
+						const policy = globalThis?.window?.trustedTypes?.createPolicy(
+							'sveltekit-trusted-url',
+							{ createScriptURL(url) { return url; } }
+						);
+						const sanitised = policy?.createScriptURL(script_url) ?? script_url;
+						addEventListener('load', function () {
+							navigator.serviceWorker.register(sanitised, { type: 'module' });
+						});
+					}
+				}
+			</script>
+		</div>
+	</body>
+</html>

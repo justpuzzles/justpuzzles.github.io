@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="text-scale" content="scale" />
+		<link rel="icon" href="../../icon.svg" type="image/svg+xml" />
+		<link rel="manifest" href="../../manifest.webmanifest" />
+		<link rel="apple-touch-icon" href="../../icon-192.png" />
+		<!-- Before the first paint: the street's sky for this hour (site/sky.ts, which
+		     sky.test.ts holds this copy to), and whether today's sway has played. -->
+		<script>
+			(() => {
+				const d = new Date();
+				const doy = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000);
+				const swing = 1.25 * Math.cos((2 * Math.PI * (doy - 172)) / 365);
+				const set = 17.75 + swing;
+				const rise = 5.6 - swing;
+				const h = d.getHours() + d.getMinutes() / 60;
+				document.documentElement.dataset.sky =
+					h >= rise - 0.75 && h < rise + 0.75
+						? 'dawn'
+						: h >= rise + 0.75 && h < set - 1.25
+							? 'day'
+							: h >= set - 1.25 && h < set
+								? 'golden'
+								: h >= set && h < set + 1
+									? 'dusk'
+									: 'night';
+				try {
+					const day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+					if (localStorage.getItem('street.swayed') === day)
+						document.documentElement.dataset.swayed = '';
+				} catch {}
+			})();
+		</script>
+		<link href="../../_app/immutable/assets/dela-gothic-one-latin-400.AgyGD05y.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
+		<link href="../../_app/immutable/assets/zen-kaku-gothic-new-latin-400.BEdayliK.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
+		<link href="../../_app/immutable/assets/zen-kaku-gothic-new-latin-500.Dfjj7AIU.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
+		<link href="../../_app/immutable/entry/start.CrYN3QXB.js" rel="modulepreload">
+		<link href="../../_app/immutable/entry/payload.DSmR2FwN.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/BaNbYf_w.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/CZC-qGCl.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/tlIQtvqi.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/CuhGolet.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/Cyg_bADb.js" rel="modulepreload">
+		<link href="../../_app/immutable/entry/app.DrjLBmVb.js" rel="modulepreload">
+		<link href="../../_app/immutable/nodes/0.CC73qmvV.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/DK3Fl9T5.js" rel="modulepreload">
+		<link href="../../_app/immutable/nodes/4.CPs8XqKG.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/C4oSCA_J.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/DR5xojpT.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/CtDcahz7.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/BvsTIeOq.js" rel="modulepreload">
+		<!--1tqushu--><meta name="description" content="A Kakuro app for iPhone, iPad, Mac, Apple TV and Vision Pro. Thirteen lessons, hints that explain themselves, a daily board, and never a guess."/> <link rel="canonical" href="https://justpuzzles.app/kakuro/app/"/> <meta name="theme-color" content="#f2f3ee" media="(prefers-color-scheme: light)"/> <meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)"/> <!--[-1--><!--]--> <!--[0--><meta name="apple-itunes-app" content="app-id=6796701026"/><!--]--> <meta property="og:site_name" content="Just Puzzles"/> <meta property="og:locale" content="en"/> <meta property="og:type" content="website"/> <meta property="og:title" content="Just Kakuro, the app that teaches Kakuro"/> <meta property="og:description" content="A Kakuro app for iPhone, iPad, Mac, Apple TV and Vision Pro. Thirteen lessons, hints that explain themselves, a daily board, and never a guess."/> <meta property="og:url" content="https://justpuzzles.app/kakuro/app/"/> <meta property="og:image" content="https://justpuzzles.app/og/kakuro.png"/> <meta property="og:image:width" content="1200"/> <meta property="og:image:height" content="630"/> <meta property="og:image:alt" content="Just Kakuro. Learn the crossword of sums"/> <meta name="twitter:card" content="summary_large_image"/> <!----><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["MobileApplication","VideoGame"],"name":"Just Kakuro","url":"https://justpuzzles.app/kakuro/app/","description":"A Kakuro app for iPhone, iPad, Mac, Apple TV and Vision Pro. Thirteen lessons, hints that explain themselves, a daily board, and never a guess.","image":"https://justpuzzles.app/apps/kakuro/icon.webp","applicationCategory":"GameApplication","genre":"Puzzle","operatingSystem":"iOS 18","inLanguage":"en","author":{"@type":"Person","name":"Kai Kunze"},"installUrl":"https://apps.apple.com/app/id6796701026","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Just Puzzles","item":"https://justpuzzles.app/"},{"@type":"ListItem","position":2,"name":"The apps","item":"https://justpuzzles.app/apps/"},{"@type":"ListItem","position":3,"name":"Just Kakuro","item":"https://justpuzzles.app/kakuro/app/"}]}]}</script><!----><!----><title>Just Kakuro, the app that teaches Kakuro</title>
+		<link href="../../_app/immutable/assets/0.DgqSSTP6.css" rel="stylesheet">
+		<link href="../../_app/immutable/assets/AppPage.CdtGqG-r.css" rel="stylesheet">
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents"><!--[--><!--[--><!--[0--><!--[--><!--[--><!--[-1--><!--[--><!----> <div class="washi svelte-irmpvs"><div class="cloth-backdrop svelte-irmpvs" style="view-transition-name: cloth-kakuro" aria-hidden="true"></div> <main class="game-home app-page"><a class="back" href="../../apps/">The apps</a> <header class="hero"><span class="lettering vertical long" lang="ja" aria-hidden="true" style="view-transition-name: letter-kakuro">加算クロス</span> <div class="sign"><h1>Just Kakuro</h1> <p class="rule svelte-irmpvs">A crossword with sums instead of words. The rules take a minute. Getting good at it takes longer, and that is what the app is for.</p></div> <figure class="example svelte-irmpvs"><img src="/apps/kakuro/icon.webp" alt="" width="256" height="256" class="svelte-irmpvs"/></figure></header> <div class="ways svelte-irmpvs"><!--[0--><a class="action svelte-irmpvs" href="https://apps.apple.com/app/id6796701026" rel="external">Just Kakuro on the App Store</a><!--]--> <!--[0--><a href="../../kakuro/" class="svelte-irmpvs">Play Kakuro in the browser</a><!--]--> <p class="devices svelte-irmpvs">For iPhone, iPad, Mac, Apple TV and Apple Vision Pro.</p></div> <section aria-labelledby="screens"><h2 id="screens" class="sr-only">Screens</h2> <ul style="--count: 4" class="svelte-zaf0y2"><!--[--><li><figure class="svelte-zaf0y2"><div class="scroll svelte-zaf0y2"><img src="/apps/kakuro/board.webp" alt="A medium Kakuro board, partly filled, with the run 1, 4, 6 selected and the digit keys below." width="600" height="1299" loading="eager" decoding="async" class="svelte-zaf0y2"/></div> <figcaption class="svelte-zaf0y2">A board in play</figcaption></figure></li><li><figure class="svelte-zaf0y2"><div class="scroll svelte-zaf0y2"><img src="/apps/kakuro/hint.webp" alt="A hint named No Repeats, explaining that a digit appears only once in a run." width="600" height="1299" loading="eager" decoding="async" class="svelte-zaf0y2"/></div> <figcaption class="svelte-zaf0y2">A hint with its reason</figcaption></figure></li><li><figure class="svelte-zaf0y2"><div class="scroll svelte-zaf0y2"><img src="/apps/kakuro/lesson.webp" alt="A lesson board of two rows, with the reason why six in three cells must be 1, 2 and 3." width="600" height="1299" loading="eager" decoding="async" class="svelte-zaf0y2"/></div> <figcaption class="svelte-zaf0y2">The first lesson</figcaption></figure></li><li><figure class="svelte-zaf0y2"><div class="scroll svelte-zaf0y2"><img src="/apps/kakuro/stats.webp" alt="Statistics: a twelve-day streak, best times for each size, and the list of techniques learned." width="600" height="1299" loading="eager" decoding="async" class="svelte-zaf0y2"/></div> <figcaption class="svelte-zaf0y2">Streak, times and techniques</figcaption></figure></li><!--]--></ul><!----></section> <section aria-labelledby="about"><h2 id="about">What it does</h2> <div class="passages svelte-irmpvs"><!--[--><div><h3 class="svelte-irmpvs">Thirteen lessons</h3> <p class="svelte-irmpvs">They run from the rules to the techniques experienced solvers use without thinking: magic blocks, cross-referencing, combination logic. The last four go further, into innies and outies, region arithmetic and two-choice proofs. Each lesson is a short board that the technique opens.</p></div><div><h3 class="svelte-irmpvs">Hints that explain</h3> <p class="svelte-irmpvs">When you are stuck, the hint button names the technique that applies and shows why it works. It fills the cell in if you insist, but only as the last step.</p></div><div><h3 class="svelte-irmpvs">Practice that counts</h3> <p class="svelte-irmpvs">Drills rehearse one technique at a time. Only the deductions you work out yourself count toward mastery.</p></div><div><h3 class="svelte-irmpvs">A board a day</h3> <p class="svelte-irmpvs">Everyone gets the same one. Monday’s is small, the weekend’s is large, and solving on consecutive days builds a streak.</p></div><!--]--></div></section> <section aria-labelledby="price"><h2 id="price">What is free, and what is sold</h2> <div class="price svelte-irmpvs"><div class="svelte-irmpvs"><h3 class="svelte-irmpvs">Free</h3> <ul class="svelte-irmpvs"><!--[--><li class="svelte-irmpvs">The rules lesson, No Repeats, Magic Blocks and Innies &amp; Outies</li><li class="svelte-irmpvs">Small and medium boards at every difficulty</li><li class="svelte-irmpvs">The daily with its streak, large weekend boards included</li><li class="svelte-irmpvs">A check that tells you when something has gone wrong</li><!--]--></ul></div> <div class="svelte-irmpvs"><h3 class="svelte-irmpvs">One purchase</h3> <ul class="svelte-irmpvs"><!--[--><li class="svelte-irmpvs">The other nine lessons</li><li class="svelte-irmpvs">Every practice drill</li><li class="svelte-irmpvs">The hints that teach</li><li class="svelte-irmpvs">Large boards whenever you like</li><li class="svelte-irmpvs">Best times, solve counts and your technique path</li><!--]--></ul></div></div> <p class="svelte-irmpvs">No ads, no subscription and no account.</p> <!--[-1--><!--]--></section> <section class="more" aria-labelledby="more"><h2 id="more">Help and privacy</h2> <p class="svelte-irmpvs">A purchase that went missing, a board that looks wrong, or anything else: <a href="../../kakuro/support/">Just Kakuro support</a>. The app collects
+				nothing about you, and <a href="../../kakuro/privacy/">its privacy policy</a> says what it keeps
+				on your device.</p></section></main></div><!--]--><!--]--><!--]--><!----><!--]--><!--]--><!--]--><!----> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_1p8a8ba = {
+						base: new URL("../..", location).pathname.slice(0, -1),
+						version: "1798108876958"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					import("../../_app/immutable/entry/start.CrYN3QXB.js").then(async (kit) => {
+						kit.init(__sveltekit_1p8a8ba);
+						const app = await import("../../_app/immutable/entry/app.DrjLBmVb.js");
+						kit.start(app, element, {
+							node_ids: [0, 4],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+
+					if ('serviceWorker' in navigator) {
+						const script_url = '../../service-worker.js';
+						const policy = globalThis?.window?.trustedTypes?.createPolicy(
+							'sveltekit-trusted-url',
+							{ createScriptURL(url) { return url; } }
+						);
+						const sanitised = policy?.createScriptURL(script_url) ?? script_url;
+						addEventListener('load', function () {
+							navigator.serviceWorker.register(sanitised, { type: 'module' });
+						});
+					}
+				}
+			</script>
+		</div>
+	</body>
+</html>

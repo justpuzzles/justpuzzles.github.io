@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="text-scale" content="scale" />
+		<link rel="icon" href="../icon.svg" type="image/svg+xml" />
+		<link rel="manifest" href="../manifest.webmanifest" />
+		<link rel="apple-touch-icon" href="../icon-192.png" />
+		<!-- Before the first paint: the street's sky for this hour (site/sky.ts, which
+		     sky.test.ts holds this copy to), and whether today's sway has played. -->
+		<script>
+			(() => {
+				const d = new Date();
+				const doy = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000);
+				const swing = 1.25 * Math.cos((2 * Math.PI * (doy - 172)) / 365);
+				const set = 17.75 + swing;
+				const rise = 5.6 - swing;
+				const h = d.getHours() + d.getMinutes() / 60;
+				document.documentElement.dataset.sky =
+					h >= rise - 0.75 && h < rise + 0.75
+						? 'dawn'
+						: h >= rise + 0.75 && h < set - 1.25
+							? 'day'
+							: h >= set - 1.25 && h < set
+								? 'golden'
+								: h >= set && h < set + 1
+									? 'dusk'
+									: 'night';
+				try {
+					const day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+					if (localStorage.getItem('street.swayed') === day)
+						document.documentElement.dataset.swayed = '';
+				} catch {}
+			})();
+		</script>
+		<link href="../_app/immutable/assets/dela-gothic-one-latin-400.AgyGD05y.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
+		<link href="../_app/immutable/assets/zen-kaku-gothic-new-latin-400.BEdayliK.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
+		<link href="../_app/immutable/assets/zen-kaku-gothic-new-latin-500.Dfjj7AIU.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
+		<link href="../_app/immutable/entry/start.CrYN3QXB.js" rel="modulepreload">
+		<link href="../_app/immutable/entry/payload.DSmR2FwN.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/BaNbYf_w.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/CZC-qGCl.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/tlIQtvqi.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/CuhGolet.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/Cyg_bADb.js" rel="modulepreload">
+		<link href="../_app/immutable/entry/app.DrjLBmVb.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/0.CC73qmvV.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/DK3Fl9T5.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/3.BcDjdCxN.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/DR5xojpT.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/C4oSCA_J.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/CtDcahz7.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/BvsTIeOq.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/AJV_MdGd.js" rel="modulepreload">
+		<!--1tqushu--><meta name="description" content="Ink some panes of a paper screen and leave the rest for the light. A room-shading logic puzzle with eight lessons, for iPhone and iPad. Coming soon."/> <link rel="canonical" href="https://justpuzzles.app/shoji/"/> <meta name="theme-color" content="#efe6d2" media="(prefers-color-scheme: light)"/> <meta name="theme-color" content="#1d1610" media="(prefers-color-scheme: dark)"/> <!--[-1--><!--]--> <!--[-1--><!--]--> <meta property="og:site_name" content="Just Puzzles"/> <meta property="og:locale" content="en"/> <meta property="og:type" content="website"/> <meta property="og:title" content="Just Shoji, a puzzle on a paper screen"/> <meta property="og:description" content="Ink some panes of a paper screen and leave the rest for the light. A room-shading logic puzzle with eight lessons, for iPhone and iPad. Coming soon."/> <meta property="og:url" content="https://justpuzzles.app/shoji/"/> <meta property="og:image" content="https://justpuzzles.app/og/shoji.png"/> <meta property="og:image:width" content="1200"/> <meta property="og:image:height" content="630"/> <meta property="og:image:alt" content="Just Shoji. Shade panes, let the light through"/> <meta name="twitter:card" content="summary_large_image"/> <!----><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["MobileApplication","VideoGame"],"name":"Just Shoji","url":"https://justpuzzles.app/shoji/","description":"Ink some panes of a paper screen and leave the rest for the light. A room-shading logic puzzle with eight lessons, for iPhone and iPad. Coming soon.","image":"https://justpuzzles.app/apps/shoji/icon.webp","applicationCategory":"GameApplication","genre":"Puzzle","operatingSystem":"iOS 18","inLanguage":"en","author":{"@type":"Person","name":"Kai Kunze"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Just Puzzles","item":"https://justpuzzles.app/"},{"@type":"ListItem","position":2,"name":"The apps","item":"https://justpuzzles.app/apps/"},{"@type":"ListItem","position":3,"name":"Just Shoji","item":"https://justpuzzles.app/shoji/"}]}]}</script><!----><!----><title>Just Shoji, a puzzle on a paper screen</title>
+		<link href="../_app/immutable/assets/0.DgqSSTP6.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/AppPage.CdtGqG-r.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/stamps.BW8yk3G4.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/cloth.jYgTkmni.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/GameHome.CAJqA9uK.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/ShikakuHome.DVBDKWvp.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/HashiHome.D4l6IQzg.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/game.nre5vVPA.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/game.sb9AmuFc.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/technique.B8d3YWlW.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/game.BhisdPYr.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/daily.9hKLhRMS.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/MasyuHome.C8nw1CyT.css" rel="stylesheet">
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents"><!--[--><!--[--><!--[0--><!--[--><!--[--><!--[-1--><!--[--><!--[-1--><!----> <div class="shoji-room svelte-irmpvs"><div class="cloth-backdrop svelte-irmpvs" style="view-transition-name: cloth-shoji" aria-hidden="true"></div> <main class="game-home app-page"><a class="back" href="../apps/">The apps</a> <header class="hero"><span class="lettering vertical" lang="ja" aria-hidden="true" style="view-transition-name: letter-shoji">障子</span> <div class="sign"><h1>Just Shoji</h1> <p class="rule svelte-irmpvs">Ink some panes of a paper screen and leave the rest for the light. When you have it right, the whole screen glows.</p></div> <figure class="example svelte-irmpvs"><img src="/apps/shoji/icon.webp" alt="" width="256" height="256" class="svelte-irmpvs"/></figure></header> <div class="ways svelte-irmpvs"><!--[-1--><p class="soon svelte-irmpvs">On its way to the App Store.</p><!--]--> <!--[-1--><!--]--> <p class="devices svelte-irmpvs">For iPhone and iPad.</p></div> <section aria-labelledby="screens"><h2 id="screens" class="sr-only">Screens</h2> <ul style="--count: 4" class="svelte-zaf0y2"><!--[--><li><figure class="svelte-zaf0y2"><div class="scroll svelte-zaf0y2"><img src="/apps/shoji/win.webp" alt="A finished eight by eight screen, every open pane glowing." width="600" height="1299" loading="eager" decoding="async" class="svelte-zaf0y2"/></div> <figcaption class="svelte-zaf0y2">Solved: the whole screen is lit</figcaption></figure></li><li><figure class="svelte-zaf0y2"><div class="scroll svelte-zaf0y2"><img src="/apps/shoji/hint.webp" alt="The hint Two Rooms at Most: opening a pane would let a straight run reach a third room." width="600" height="1299" loading="eager" decoding="async" class="svelte-zaf0y2"/></div> <figcaption class="svelte-zaf0y2">A hint with its reason</figcaption></figure></li><li><figure class="svelte-zaf0y2"><div class="scroll svelte-zaf0y2"><img src="/apps/shoji/lesson.webp" alt="The lesson Keep the Light, asking for one outlined pane." width="600" height="1299" loading="eager" decoding="async" class="svelte-zaf0y2"/></div> <figcaption class="svelte-zaf0y2">A worked example</figcaption></figure></li><li><figure class="svelte-zaf0y2"><div class="scroll svelte-zaf0y2"><img src="/apps/shoji/home.webp" alt="The home screen: the next lesson, today’s house and a new screen." width="600" height="1299" loading="eager" decoding="async" class="svelte-zaf0y2"/></div> <figcaption class="svelte-zaf0y2">Where you start</figcaption></figure></li><!--]--></ul><!----></section> <section aria-labelledby="about"><h2 id="about">What it does</h2> <div class="passages svelte-irmpvs"><!--[--><div><h3 class="svelte-irmpvs">Four rules</h3> <p class="svelte-irmpvs">A room with a number holds that many inked panes. Inked panes never share a side. The open panes all connect. And a straight line of open panes passes through two rooms at most.</p></div><div><h3 class="svelte-irmpvs">Eight lessons</h3> <p class="svelte-irmpvs">They follow one short exercise per rule and a first small screen, and run from rooms marked zero to supposing a pane is inked until something breaks.</p></div><div><h3 class="svelte-irmpvs">Hints that start vague</h3> <p class="svelte-irmpvs">First a glow around the part worth looking at, then the name of the step, then why it holds. The fourth tap fills the pane in.</p></div><div><h3 class="svelte-irmpvs">Screens that are fair</h3> <p class="svelte-irmpvs">Each is made on your device and proved to have one solution that reasoning reaches.</p></div><!--]--></div></section> <section aria-labelledby="price"><h2 id="price">What is free, and what is sold</h2> <div class="price svelte-irmpvs"><div class="svelte-irmpvs"><h3 class="svelte-irmpvs">Free</h3> <ul class="svelte-irmpvs"><!--[--><li class="svelte-irmpvs">The rules and the first five lessons</li><li class="svelte-irmpvs">6×6 and 8×8 screens at every difficulty</li><li class="svelte-irmpvs">The daily house</li><!--]--></ul></div> <div class="svelte-irmpvs"><h3 class="svelte-irmpvs">One purchase, The Whole House</h3> <ul class="svelte-irmpvs"><!--[--><li class="svelte-irmpvs">The last three lessons</li><li class="svelte-irmpvs">10×10 screens</li><li class="svelte-irmpvs">Full hints during games</li><!--]--></ul></div></div> <p class="svelte-irmpvs">No ads, no subscription and no account.</p> <!--[-1--><!--]--></section> <section class="more" aria-labelledby="more"><h2 id="more">Help and privacy</h2> <p class="svelte-irmpvs">A purchase that went missing, a board that looks wrong, or anything else: <a href="../shoji/support/">Just Shoji support</a>. The app collects
+				nothing about you, and <a href="../shoji/privacy/">its privacy policy</a> says what it keeps
+				on your device.</p></section></main></div><!--]--><!--]--><!--]--><!--]--><!----><!--]--><!--]--><!--]--><!----> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_1p8a8ba = {
+						base: new URL("..", location).pathname.slice(0, -1),
+						version: "1798108876958"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					import("../_app/immutable/entry/start.CrYN3QXB.js").then(async (kit) => {
+						kit.init(__sveltekit_1p8a8ba);
+						const app = await import("../_app/immutable/entry/app.DrjLBmVb.js");
+						kit.start(app, element, {
+							node_ids: [0, 3],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+
+					if ('serviceWorker' in navigator) {
+						const script_url = '../service-worker.js';
+						const policy = globalThis?.window?.trustedTypes?.createPolicy(
+							'sveltekit-trusted-url',
+							{ createScriptURL(url) { return url; } }
+						);
+						const sanitised = policy?.createScriptURL(script_url) ?? script_url;
+						addEventListener('load', function () {
+							navigator.serviceWorker.register(sanitised, { type: 'module' });
+						});
+					}
+				}
+			</script>
+		</div>
+	</body>
+</html>

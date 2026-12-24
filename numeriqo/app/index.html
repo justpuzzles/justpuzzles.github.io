@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="text-scale" content="scale" />
+		<link rel="icon" href="../../icon.svg" type="image/svg+xml" />
+		<link rel="manifest" href="../../manifest.webmanifest" />
+		<link rel="apple-touch-icon" href="../../icon-192.png" />
+		<!-- Before the first paint: the street's sky for this hour (site/sky.ts, which
+		     sky.test.ts holds this copy to), and whether today's sway has played. -->
+		<script>
+			(() => {
+				const d = new Date();
+				const doy = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000);
+				const swing = 1.25 * Math.cos((2 * Math.PI * (doy - 172)) / 365);
+				const set = 17.75 + swing;
+				const rise = 5.6 - swing;
+				const h = d.getHours() + d.getMinutes() / 60;
+				document.documentElement.dataset.sky =
+					h >= rise - 0.75 && h < rise + 0.75
+						? 'dawn'
+						: h >= rise + 0.75 && h < set - 1.25
+							? 'day'
+							: h >= set - 1.25 && h < set
+								? 'golden'
+								: h >= set && h < set + 1
+									? 'dusk'
+									: 'night';
+				try {
+					const day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+					if (localStorage.getItem('street.swayed') === day)
+						document.documentElement.dataset.swayed = '';
+				} catch {}
+			})();
+		</script>
+		<link href="../../_app/immutable/assets/dela-gothic-one-latin-400.AgyGD05y.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
+		<link href="../../_app/immutable/assets/zen-kaku-gothic-new-latin-400.BEdayliK.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
+		<link href="../../_app/immutable/assets/zen-kaku-gothic-new-latin-500.Dfjj7AIU.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
+		<link href="../../_app/immutable/entry/start.CrYN3QXB.js" rel="modulepreload">
+		<link href="../../_app/immutable/entry/payload.DSmR2FwN.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/BaNbYf_w.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/CZC-qGCl.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/tlIQtvqi.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/CuhGolet.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/Cyg_bADb.js" rel="modulepreload">
+		<link href="../../_app/immutable/entry/app.DrjLBmVb.js" rel="modulepreload">
+		<link href="../../_app/immutable/nodes/0.CC73qmvV.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/DK3Fl9T5.js" rel="modulepreload">
+		<link href="../../_app/immutable/nodes/4.CPs8XqKG.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/C4oSCA_J.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/DR5xojpT.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/CtDcahz7.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/BvsTIeOq.js" rel="modulepreload">
+		<!--1tqushu--><meta name="description" content="Numeriqo for iPhone, iPad, Mac, Apple TV and Vision Pro. Cage puzzles from 3×3 to 9×9, sixteen techniques, hints that draw their reasoning."/> <link rel="canonical" href="https://justpuzzles.app/numeriqo/app/"/> <meta name="theme-color" content="#26262b" media="(prefers-color-scheme: light)"/> <meta name="theme-color" content="#26262b" media="(prefers-color-scheme: dark)"/> <!--[-1--><!--]--> <!--[0--><meta name="apple-itunes-app" content="app-id=6749287069"/><!--]--> <meta property="og:site_name" content="Just Puzzles"/> <meta property="og:locale" content="en"/> <meta property="og:type" content="website"/> <meta property="og:title" content="Numeriqo, the app that teaches Keisan"/> <meta property="og:description" content="Numeriqo for iPhone, iPad, Mac, Apple TV and Vision Pro. Cage puzzles from 3×3 to 9×9, sixteen techniques, hints that draw their reasoning."/> <meta property="og:url" content="https://justpuzzles.app/numeriqo/app/"/> <meta property="og:image" content="https://justpuzzles.app/og/numeriqo.png"/> <meta property="og:image:width" content="1200"/> <meta property="og:image:height" content="630"/> <meta property="og:image:alt" content="Numeriqo. Cages, sums and a Latin square"/> <meta name="twitter:card" content="summary_large_image"/> <!----><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["MobileApplication","VideoGame"],"name":"Numeriqo","url":"https://justpuzzles.app/numeriqo/app/","description":"Numeriqo for iPhone, iPad, Mac, Apple TV and Vision Pro. Cage puzzles from 3×3 to 9×9, sixteen techniques, hints that draw their reasoning.","image":"https://justpuzzles.app/apps/numeriqo/icon.webp","applicationCategory":"GameApplication","genre":"Puzzle","operatingSystem":"iOS 18","inLanguage":"en","author":{"@type":"Person","name":"Kai Kunze"},"installUrl":"https://apps.apple.com/app/numeriqo/id6749287069","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Just Puzzles","item":"https://justpuzzles.app/"},{"@type":"ListItem","position":2,"name":"The apps","item":"https://justpuzzles.app/apps/"},{"@type":"ListItem","position":3,"name":"Numeriqo","item":"https://justpuzzles.app/numeriqo/app/"}]}]}</script><!----><!----><title>Numeriqo, the app that teaches Keisan</title>
+		<link href="../../_app/immutable/assets/0.DgqSSTP6.css" rel="stylesheet">
+		<link href="../../_app/immutable/assets/AppPage.CdtGqG-r.css" rel="stylesheet">
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents"><!--[--><!--[--><!--[0--><!--[--><!--[--><!--[-1--><!--[--><!----> <div class="graphite svelte-irmpvs"><div class="cloth-backdrop svelte-irmpvs" style="view-transition-name: cloth-numeriqo" aria-hidden="true"></div> <main class="game-home app-page"><a class="back" href="../../apps/">The apps</a> <header class="hero"><span class="lettering vertical" lang="ja" aria-hidden="true" style="view-transition-name: letter-numeriqo">計算</span> <div class="sign"><h1>Numeriqo</h1> <p class="rule svelte-irmpvs">Keisan is the puzzle, and Numeriqo is the app. Fill the grid so no digit repeats in a row or column and every cage reaches its target.</p></div> <figure class="example svelte-irmpvs"><img src="/apps/numeriqo/icon.webp" alt="" width="256" height="256" class="svelte-irmpvs"/></figure></header> <div class="ways svelte-irmpvs"><!--[0--><a class="action svelte-irmpvs" href="https://apps.apple.com/app/numeriqo/id6749287069" rel="external">Numeriqo on the App Store</a><!--]--> <!--[0--><a href="../../numeriqo/" class="svelte-irmpvs">Play Keisan in the browser</a><!--]--> <p class="devices svelte-irmpvs">For iPhone, iPad, Mac, Apple TV and Apple Vision Pro.</p></div> <section aria-labelledby="screens"><h2 id="screens" class="sr-only">Screens</h2> <ul style="--count: 3" class="svelte-zaf0y2"><!--[--><li><figure class="svelte-zaf0y2"><div class="scroll svelte-zaf0y2"><img src="/apps/numeriqo/board.webp" alt="A solved four by four grid, every cage meeting its target." width="600" height="1299" loading="eager" decoding="async" class="svelte-zaf0y2"/></div> <figcaption class="svelte-zaf0y2">A finished 4×4</figcaption></figure></li><li><figure class="svelte-zaf0y2"><div class="scroll svelte-zaf0y2"><img src="/apps/numeriqo/learn.webp" alt="The Learn screen, listing techniques from Free Cells to Cage Points." width="600" height="1299" loading="eager" decoding="async" class="svelte-zaf0y2"/></div> <figcaption class="svelte-zaf0y2">Sixteen techniques to learn</figcaption></figure></li><li><figure class="svelte-zaf0y2"><div class="scroll svelte-zaf0y2"><img src="/apps/numeriqo/home.webp" alt="The home screen: today’s puzzle, grid sizes from three to nine and five difficulties." width="600" height="1299" loading="eager" decoding="async" class="svelte-zaf0y2"/></div> <figcaption class="svelte-zaf0y2">Any size from 3×3 to 9×9</figcaption></figure></li><!--]--></ul><!----></section> <section aria-labelledby="about"><h2 id="about">What it does</h2> <div class="passages svelte-irmpvs"><!--[--><div><h3 class="svelte-irmpvs">Sixteen techniques</h3> <p class="svelte-irmpvs">They come one at a time, from single-cell cages up to X-Wing. Each lesson is a short explanation and then a puzzle that needs what you just read.</p></div><div><h3 class="svelte-irmpvs">Hints that explain</h3> <p class="svelte-irmpvs">Ask once for the region, again for the technique’s name, and again to see the reasoning drawn on the grid. Only the last step places a digit.</p></div><div><h3 class="svelte-irmpvs">Your history</h3> <p class="svelte-irmpvs">With the full game every solve is kept. A chart for each grid size shows your times, and how your last ten compare with the ten before.</p></div><div><h3 class="svelte-irmpvs">The operations you choose</h3> <p class="svelte-irmpvs">The full game can also make grids with only + and ×, without ÷, or with subtraction on its own.</p></div><!--]--></div></section> <section aria-labelledby="price"><h2 id="price">What is free, and what is sold</h2> <div class="price svelte-irmpvs"><div class="svelte-irmpvs"><h3 class="svelte-irmpvs">Free</h3> <ul class="svelte-irmpvs"><!--[--><li class="svelte-irmpvs">Grids from 3×3 to 5×5 at all five difficulties</li><li class="svelte-irmpvs">The rules and the first lessons</li><li class="svelte-irmpvs">A daily puzzle, the same for everyone</li><li class="svelte-irmpvs">Best times for every grid and difficulty</li><!--]--></ul></div> <div class="svelte-irmpvs"><h3 class="svelte-irmpvs">One purchase</h3> <ul class="svelte-irmpvs"><!--[--><li class="svelte-irmpvs">Grids up to 9×9</li><li class="svelte-irmpvs">The rest of the lessons</li><li class="svelte-irmpvs">A practice drill for each technique</li><li class="svelte-irmpvs">The hints that teach</li><li class="svelte-irmpvs">Your solve history and time chart</li><li class="svelte-irmpvs">The choice of operations</li><!--]--></ul></div></div> <p class="svelte-irmpvs">No ads, no subscription and no account.</p> <!--[0--><p class="svelte-irmpvs">Numeriqo Pro is a separate app: the same game, paid for once on the App Store, with nothing to unlock inside. You need only one of the two. <a href="https://apps.apple.com/app/id6751394841" rel="external">Numeriqo Pro on the App Store</a>.</p><!--]--></section> <section class="more" aria-labelledby="more"><h2 id="more">Help and privacy</h2> <p class="svelte-irmpvs">A purchase that went missing, a board that looks wrong, or anything else: <a href="../../numeriqo/support/">Numeriqo support</a>. The app collects
+				nothing about you, and <a href="../../numeriqo/privacy/">its privacy policy</a> says what it keeps
+				on your device.</p></section></main></div><!--]--><!--]--><!--]--><!----><!--]--><!--]--><!--]--><!----> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_1p8a8ba = {
+						base: new URL("../..", location).pathname.slice(0, -1),
+						version: "1798108876958"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					import("../../_app/immutable/entry/start.CrYN3QXB.js").then(async (kit) => {
+						kit.init(__sveltekit_1p8a8ba);
+						const app = await import("../../_app/immutable/entry/app.DrjLBmVb.js");
+						kit.start(app, element, {
+							node_ids: [0, 4],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+
+					if ('serviceWorker' in navigator) {
+						const script_url = '../../service-worker.js';
+						const policy = globalThis?.window?.trustedTypes?.createPolicy(
+							'sveltekit-trusted-url',
+							{ createScriptURL(url) { return url; } }
+						);
+						const sanitised = policy?.createScriptURL(script_url) ?? script_url;
+						addEventListener('load', function () {
+							navigator.serviceWorker.register(sanitised, { type: 'module' });
+						});
+					}
+				}
+			</script>
+		</div>
+	</body>
+</html>

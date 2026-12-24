@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="text-scale" content="scale" />
+		<link rel="icon" href="../../icon.svg" type="image/svg+xml" />
+		<link rel="manifest" href="../../manifest.webmanifest" />
+		<link rel="apple-touch-icon" href="../../icon-192.png" />
+		<!-- Before the first paint: the street's sky for this hour (site/sky.ts, which
+		     sky.test.ts holds this copy to), and whether today's sway has played. -->
+		<script>
+			(() => {
+				const d = new Date();
+				const doy = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000);
+				const swing = 1.25 * Math.cos((2 * Math.PI * (doy - 172)) / 365);
+				const set = 17.75 + swing;
+				const rise = 5.6 - swing;
+				const h = d.getHours() + d.getMinutes() / 60;
+				document.documentElement.dataset.sky =
+					h >= rise - 0.75 && h < rise + 0.75
+						? 'dawn'
+						: h >= rise + 0.75 && h < set - 1.25
+							? 'day'
+							: h >= set - 1.25 && h < set
+								? 'golden'
+								: h >= set && h < set + 1
+									? 'dusk'
+									: 'night';
+				try {
+					const day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+					if (localStorage.getItem('street.swayed') === day)
+						document.documentElement.dataset.swayed = '';
+				} catch {}
+			})();
+		</script>
+		<link href="../../_app/immutable/assets/dela-gothic-one-latin-400.AgyGD05y.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
+		<link href="../../_app/immutable/assets/zen-kaku-gothic-new-latin-400.BEdayliK.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
+		<link href="../../_app/immutable/assets/zen-kaku-gothic-new-latin-500.Dfjj7AIU.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
+		<link href="../../_app/immutable/entry/start.CrYN3QXB.js" rel="modulepreload">
+		<link href="../../_app/immutable/entry/payload.DSmR2FwN.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/BaNbYf_w.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/CZC-qGCl.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/tlIQtvqi.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/CuhGolet.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/Cyg_bADb.js" rel="modulepreload">
+		<link href="../../_app/immutable/entry/app.DrjLBmVb.js" rel="modulepreload">
+		<link href="../../_app/immutable/nodes/0.CC73qmvV.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/DK3Fl9T5.js" rel="modulepreload">
+		<link href="../../_app/immutable/nodes/5.j9w51e5N.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/DR5xojpT.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/FzJvVn1p.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/C4oSCA_J.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/CtDcahz7.js" rel="modulepreload">
+		<!--1tqushu--><meta name="description" content="Just Hashi collects no data about you. What the app keeps on your device, how its purchase is handled, and when it uses a connection."/> <link rel="canonical" href="https://justpuzzles.app/hashi/privacy/"/> <meta name="theme-color" content="#e8e7e1" media="(prefers-color-scheme: light)"/> <meta name="theme-color" content="#1b1c1d" media="(prefers-color-scheme: dark)"/> <!--[-1--><!--]--> <!--[-1--><!--]--> <meta property="og:site_name" content="Just Puzzles"/> <meta property="og:locale" content="en"/> <meta property="og:type" content="website"/> <meta property="og:title" content="Just Hashi privacy policy · Just Puzzles"/> <meta property="og:description" content="Just Hashi collects no data about you. What the app keeps on your device, how its purchase is handled, and when it uses a connection."/> <meta property="og:url" content="https://justpuzzles.app/hashi/privacy/"/> <meta property="og:image" content="https://justpuzzles.app/og/hashi.png"/> <meta property="og:image:width" content="1200"/> <meta property="og:image:height" content="630"/> <meta property="og:image:alt" content="Just Hashi. Learn to build the bridges"/> <meta name="twitter:card" content="summary_large_image"/> <!----><!----><!----><title>Just Hashi privacy policy · Just Puzzles</title>
+		<link href="../../_app/immutable/assets/0.DgqSSTP6.css" rel="stylesheet">
+		<link href="../../_app/immutable/assets/Page.BjYy1L4c.css" rel="stylesheet">
+		<link href="../../_app/immutable/assets/5.sd1vrDV1.css" rel="stylesheet">
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents"><!--[--><!--[--><!--[0--><!--[--><!--[--><!--[-1--><!--[--><!----> <div class="valance svelte-vvk3wm" aria-hidden="true"><!--[--><span style="--cloth: #f2f3ee; --ink: #2b3240" lang="ja" class="svelte-vvk3wm">加</span><span style="--cloth: #1b426d; --ink: #f4f7f8" lang="ja" class="svelte-vvk3wm">橋</span><span style="--cloth: #3e5540; --ink: #f2eada" lang="ja" class="svelte-vvk3wm">四</span><span style="--cloth: #26262b; --ink: #f7f6f4" lang="ja" class="svelte-vvk3wm">計</span><span style="--cloth: #c98a1b; --ink: #1b2c49" lang="ja" class="svelte-vvk3wm">ぬ</span><span style="--cloth: #b9d3b4; --ink: #1c2620" lang="ja" class="svelte-vvk3wm">竹</span><span style="--cloth: #e3bb72; --ink: #15120f" lang="ja" class="svelte-vvk3wm">ま</span><!--]--></div> <main class="svelte-vvk3wm"><a class="back svelte-vvk3wm" href="../../hashi/app/">Just Hashi</a> <h1 class="svelte-vvk3wm">Just Hashi privacy policy</h1> <p class="updated svelte-1gke2wa">Last updated <time datetime="2026-08-08">August 8, 2026</time></p> <p>Just Hashi does not collect any personal data. There is no account to create, nothing to log in to, and no analytics or advertising code in the app.</p> <!--[--><h2>What the app stores</h2> <p>Your settings, statistics, best times, daily streak, lesson progress and the puzzle you have in progress are saved on your device, in the app’s own storage. They are never sent anywhere. Deleting the app deletes all of it.</p><h2>Purchases</h2> <p>Just Hashi offers one optional purchase that unlocks the rest of the app. The purchase is handled entirely by Apple. The app asks Apple whether the purchase has been made and stores only that yes-or-no answer on your device. Payment details are never seen by the app or by the developer.</p><h2>Network access</h2> <p>Apart from the App Store purchase check described above, the app does not connect to the internet. Puzzles are generated on your device and everything works offline.</p><h2>Children</h2> <p>The app is suitable for all ages. Because it collects nothing, there is nothing about a child that it could collect.</p><h2>Changes</h2> <p>If this policy ever changes, the updated version will appear on this page with a new date above.</p><!--]--> <h2>Contact</h2> <p>Questions about this policy go to Kai Kunze, <a href="mailto:kai.kunze@gmail.com?subject=Just%20Hashi%20privacy">kai.kunze@gmail.com</a>.</p> <p>This is the policy of the app. The website has <a href="../../privacy/">its own</a>.</p><!----></main><!----><!--]--><!--]--><!--]--><!----><!--]--><!--]--><!--]--><!----> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_1p8a8ba = {
+						base: new URL("../..", location).pathname.slice(0, -1),
+						version: "1798108876958"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					import("../../_app/immutable/entry/start.CrYN3QXB.js").then(async (kit) => {
+						kit.init(__sveltekit_1p8a8ba);
+						const app = await import("../../_app/immutable/entry/app.DrjLBmVb.js");
+						kit.start(app, element, {
+							node_ids: [0, 5],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+
+					if ('serviceWorker' in navigator) {
+						const script_url = '../../service-worker.js';
+						const policy = globalThis?.window?.trustedTypes?.createPolicy(
+							'sveltekit-trusted-url',
+							{ createScriptURL(url) { return url; } }
+						);
+						const sanitised = policy?.createScriptURL(script_url) ?? script_url;
+						addEventListener('load', function () {
+							navigator.serviceWorker.register(sanitised, { type: 'module' });
+						});
+					}
+				}
+			</script>
+		</div>
+	</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="text-scale" content="scale" />
+		<link rel="icon" href="../../icon.svg" type="image/svg+xml" />
+		<link rel="manifest" href="../../manifest.webmanifest" />
+		<link rel="apple-touch-icon" href="../../icon-192.png" />
+		<!-- Before the first paint: the street's sky for this hour (site/sky.ts, which
+		     sky.test.ts holds this copy to), and whether today's sway has played. -->
+		<script>
+			(() => {
+				const d = new Date();
+				const doy = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000);
+				const swing = 1.25 * Math.cos((2 * Math.PI * (doy - 172)) / 365);
+				const set = 17.75 + swing;
+				const rise = 5.6 - swing;
+				const h = d.getHours() + d.getMinutes() / 60;
+				document.documentElement.dataset.sky =
+					h >= rise - 0.75 && h < rise + 0.75
+						? 'dawn'
+						: h >= rise + 0.75 && h < set - 1.25
+							? 'day'
+							: h >= set - 1.25 && h < set
+								? 'golden'
+								: h >= set && h < set + 1
+									? 'dusk'
+									: 'night';
+				try {
+					const day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+					if (localStorage.getItem('street.swayed') === day)
+						document.documentElement.dataset.swayed = '';
+				} catch {}
+			})();
+		</script>
+		<link href="../../_app/immutable/assets/dela-gothic-one-latin-400.AgyGD05y.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
+		<link href="../../_app/immutable/assets/zen-kaku-gothic-new-latin-400.BEdayliK.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
+		<link href="../../_app/immutable/assets/zen-kaku-gothic-new-latin-500.Dfjj7AIU.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
+		<link href="../../_app/immutable/entry/start.CrYN3QXB.js" rel="modulepreload">
+		<link href="../../_app/immutable/entry/payload.DSmR2FwN.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/BaNbYf_w.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/CZC-qGCl.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/tlIQtvqi.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/CuhGolet.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/Cyg_bADb.js" rel="modulepreload">
+		<link href="../../_app/immutable/entry/app.DrjLBmVb.js" rel="modulepreload">
+		<link href="../../_app/immutable/nodes/0.CC73qmvV.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/DK3Fl9T5.js" rel="modulepreload">
+		<link href="../../_app/immutable/nodes/6.DkPc3-Kt.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/DR5xojpT.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/FzJvVn1p.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/C4oSCA_J.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/CtDcahz7.js" rel="modulepreload">
+		<!--1tqushu--><meta name="description" content="Help with Just Nurikabe: restoring a purchase, playing on another device, where your progress is kept, and an address to write to."/> <link rel="canonical" href="https://justpuzzles.app/nurikabe/support/"/> <meta name="theme-color" content="#e8e7e1" media="(prefers-color-scheme: light)"/> <meta name="theme-color" content="#1b1c1d" media="(prefers-color-scheme: dark)"/> <!--[-1--><!--]--> <!--[-1--><!--]--> <meta property="og:site_name" content="Just Puzzles"/> <meta property="og:locale" content="en"/> <meta property="og:type" content="website"/> <meta property="og:title" content="Just Nurikabe support · Just Puzzles"/> <meta property="og:description" content="Help with Just Nurikabe: restoring a purchase, playing on another device, where your progress is kept, and an address to write to."/> <meta property="og:url" content="https://justpuzzles.app/nurikabe/support/"/> <meta property="og:image" content="https://justpuzzles.app/og/nurikabe.png"/> <meta property="og:image:width" content="1200"/> <meta property="og:image:height" content="630"/> <meta property="og:image:alt" content="Just Nurikabe. Paint the sea, find islands"/> <meta name="twitter:card" content="summary_large_image"/> <!----><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"I paid, and the app asks me to pay again","acceptedAnswer":{"@type":"Answer","text":"Open Settings in the app and tap Restore purchases. Use the Apple Account you bought it with. Restoring is free and can be done as often as you like."}},{"@type":"Question","name":"Does my purchase work on my other devices?","acceptedAnswer":{"@type":"Answer","text":"Yes. Install Just Nurikabe on the other device, sign in with the same Apple Account and tap Restore purchases there."}},{"@type":"Question","name":"Can I have my money back?","acceptedAnswer":{"@type":"Answer","text":"Apple takes the payment, so Apple decides on refunds. Ask at reportaproblem.apple.com with the Apple Account you paid with."}},{"@type":"Question","name":"Does it work without a connection?","acceptedAnswer":{"@type":"Answer","text":"Yes. Everything you play is on your device. Only buying and restoring need a connection."}},{"@type":"Question","name":"Where is my progress kept?","acceptedAnswer":{"@type":"Answer","text":"On your device, and nowhere else. Removing the app erases it."}},{"@type":"Question","name":"A board seems impossible","acceptedAnswer":{"@type":"Answer","text":"Tap Hint until it names a technique, then open that lesson from the path. If the board still looks wrong, please send a screenshot."}}]}</script><!----><!----><title>Just Nurikabe support · Just Puzzles</title>
+		<link href="../../_app/immutable/assets/0.DgqSSTP6.css" rel="stylesheet">
+		<link href="../../_app/immutable/assets/Page.BjYy1L4c.css" rel="stylesheet">
+		<link href="../../_app/immutable/assets/6.82USKLGg.css" rel="stylesheet">
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents"><!--[--><!--[--><!--[0--><!--[--><!--[--><!--[-1--><!--[--><!----> <div class="valance svelte-vvk3wm" aria-hidden="true"><!--[--><span style="--cloth: #f2f3ee; --ink: #2b3240" lang="ja" class="svelte-vvk3wm">加</span><span style="--cloth: #1b426d; --ink: #f4f7f8" lang="ja" class="svelte-vvk3wm">橋</span><span style="--cloth: #3e5540; --ink: #f2eada" lang="ja" class="svelte-vvk3wm">四</span><span style="--cloth: #26262b; --ink: #f7f6f4" lang="ja" class="svelte-vvk3wm">計</span><span style="--cloth: #c98a1b; --ink: #1b2c49" lang="ja" class="svelte-vvk3wm">ぬ</span><span style="--cloth: #b9d3b4; --ink: #1c2620" lang="ja" class="svelte-vvk3wm">竹</span><span style="--cloth: #e3bb72; --ink: #15120f" lang="ja" class="svelte-vvk3wm">ま</span><!--]--></div> <main class="svelte-vvk3wm"><a class="back svelte-vvk3wm" href="../../nurikabe/app/">Just Nurikabe</a> <h1 class="svelte-vvk3wm">Just Nurikabe support</h1> <p>Write to <a href="mailto:kai.kunze@gmail.com?subject=Just%20Nurikabe">kai.kunze@gmail.com</a>. Kai Kunze makes the app and reads the
+		mail. It helps to say which device you use, and a screenshot often says the rest.</p> <!--[-1--><!--]--> <!--[--><div class="svelte-ikudxv"><h2 class="svelte-ikudxv">I paid, and the app asks me to pay again</h2> <p>Open Settings in the app and tap Restore purchases. Use the Apple Account you bought it with. Restoring is free and can be done as often as you like.</p></div><div class="svelte-ikudxv"><h2 class="svelte-ikudxv">Does my purchase work on my other devices?</h2> <p>Yes. Install Just Nurikabe on the other device, sign in with the same Apple Account and tap Restore purchases there.</p></div><div class="svelte-ikudxv"><h2 class="svelte-ikudxv">Can I have my money back?</h2> <p>Apple takes the payment, so Apple decides on refunds. Ask at reportaproblem.apple.com with the Apple Account you paid with.</p></div><div class="svelte-ikudxv"><h2 class="svelte-ikudxv">Does it work without a connection?</h2> <p>Yes. Everything you play is on your device. Only buying and restoring need a connection.</p></div><div class="svelte-ikudxv"><h2 class="svelte-ikudxv">Where is my progress kept?</h2> <p>On your device, and nowhere else. Removing the app erases it.</p></div><div class="svelte-ikudxv"><h2 class="svelte-ikudxv">A board seems impossible</h2> <p>Tap Hint until it names a technique, then open that lesson from the path. If the board still looks wrong, please send a screenshot.</p></div><!--]--> <p><a href="../../nurikabe/privacy/">Just Nurikabe privacy policy</a></p><!----></main><!----><!--]--><!--]--><!--]--><!----><!--]--><!--]--><!--]--><!----> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_1p8a8ba = {
+						base: new URL("../..", location).pathname.slice(0, -1),
+						version: "1798108876958"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					import("../../_app/immutable/entry/start.CrYN3QXB.js").then(async (kit) => {
+						kit.init(__sveltekit_1p8a8ba);
+						const app = await import("../../_app/immutable/entry/app.DrjLBmVb.js");
+						kit.start(app, element, {
+							node_ids: [0, 6],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+
+					if ('serviceWorker' in navigator) {
+						const script_url = '../../service-worker.js';
+						const policy = globalThis?.window?.trustedTypes?.createPolicy(
+							'sveltekit-trusted-url',
+							{ createScriptURL(url) { return url; } }
+						);
+						const sanitised = policy?.createScriptURL(script_url) ?? script_url;
+						addEventListener('load', function () {
+							navigator.serviceWorker.register(sanitised, { type: 'module' });
+						});
+					}
+				}
+			</script>
+		</div>
+	</body>
+</html>
